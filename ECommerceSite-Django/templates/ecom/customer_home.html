@@ -85,7 +85,7 @@ body {
 }
 
 .el-wrapper:hover .img {
-  webkit-filter: blur(7px);
+ -webkit-filter: blur(7px);
   -o-filter: blur(7px);
   -ms-filter: blur(7px);
   filter: blur(7px);
@@ -467,20 +467,20 @@ img {
 <h3 style="text-align:center; color:#3E454C;">No Search Found</h3>
 {%endif%}
 
-<script>
-    {%if messages %}
-    {%for message in messages%}
-    alert('{{message}}');
-    {%endfor%}
-    {%endif%}
+
+   {% if messages %}
+    {% for message in messages %}
+        <script>
+            alert("{{ message|escapejs }}");
+        </script>
+    {% endfor %}
+{% endif %}
 </script>
 <br><br><br>
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
 
-<!--
-developed By : sumit kumar
--->
+
 
 
 
